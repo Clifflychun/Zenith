@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;700&family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@media print {
+  @page {
+    margin: 0;
+    size: auto;
+  }
+  body {
+    background: white;
+  }
+}
+
+/* Editor Specific Styles */
+.ProseMirror.prose {
+  line-height: 1.25; /* Reduced from 1.75 default of prose */
+  outline: none;
+  position: relative;
+  min-height: 29.7cm; /* A4 height */
+}
+
+.ProseMirror.prose p,
+.ProseMirror.prose h1,
+.ProseMirror.prose h2,
+.ProseMirror.prose h3,
+.ProseMirror.prose h4,
+.ProseMirror.prose ul,
+.ProseMirror.prose ol,
+.ProseMirror.prose li {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+  line-height: inherit;
+}
+
+.ProseMirror {
+  line-height: 1.25;
+  outline: none;
+  position: relative;
+  min-height: 29.7cm; /* A4 height */
+}
+
+/* Page Break Visualization */
+.tiptap.prose {
+  background-image: linear-gradient(to bottom, transparent 29.6cm, #e5e7eb 29.6cm, #e5e7eb 29.7cm, transparent 29.7cm);
+  background-size: 100% 29.7cm;
+}
+
+.ProseMirror p {
+  display: flow-root;
+  vertical-align: baseline;
+}
+
+.ProseMirror span, 
+.ProseMirror strong, 
+.ProseMirror em, 
+.ProseMirror a,
+.ProseMirror code {
+  vertical-align: baseline;
+}
+
+.ProseMirror .image-node-view {
+  display: inline-block;
+  line-height: 0;
+  vertical-align: baseline;
+  transition: all 0.2s ease;
+}
+
+.ProseMirror .image-node-view.is-selected {
+  outline: none;
+}
+
+.ProseMirror hr.ProseMirror-selectednode {
+  outline: 2px solid #000;
+  opacity: 0.8;
+}
+
+.ProseMirror img.ProseMirror-selectednode {
+  outline: 3px solid #000;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.1);
+}
+
+.ProseMirror p {
+  display: flow-root;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #adb5bd;
+  pointer-events: none;
+  height: 0;
+}
+

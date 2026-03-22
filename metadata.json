@@ -1,0 +1,5 @@
+{
+  "name": "Zenith 简历 & 企业调查",
+  "description": "极简简历编辑器，集成 AI 润色、JD 匹配及企业深度调查功能，助力求职者全面了解目标公司。",
+  "requestFramePermissions": ["microphone"]
+}
